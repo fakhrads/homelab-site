@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fakhrads.dev — Homelab</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-soft: #11151f;
+    --card: #151a26;
+    --border: #232a3b;
+    --text: #e6e9f0;
+    --muted: #8b93a7;
+    --accent: #7c6cff;
+    --accent2: #22d3ee;
+    --green: #34d399;
+    --red: #f87171;
+    --yellow: #fbbf24;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(600px 300px at 20% 0%, rgba(124, 108, 255, 0.14), transparent 60%),
+      radial-gradient(500px 250px at 85% 10%, rgba(34, 211, 238, 0.08), transparent 60%);
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 90px 0 64px; }
+  .hero .kicker {
+    display: inline-block;
+    color: var(--accent2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); font-size: 1.05rem; max-width: 560px; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .pill b { color: var(--text); font-weight: 600; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .dot.green { background: var(--green); box-shadow: 0 0 8px rgba(52, 211, 153, 0.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .section { padding: 48px 0; }
+  .section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card .icon { font-size: 1.4rem; margin-bottom: 10px; }
+  .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+  .card p { color: var(--muted); font-size: 0.88rem; }
+  .card .status { font-size: 0.78rem; margin-top: 12px; color: var(--green); font-weight: 600; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0 48px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mono { font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", monospace; }
+  @media (max-width: 600px) {
+    nav a { margin-left: 12px; }
+    .hero { padding: 56px 0 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="wrap">
+  <header>
+    <div class="logo">fakhrads<span>.dev</span></div>
+    <nav>
+      <a href="#services">layanan</a>
+      <a href="#about">tentang</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="kicker">self-hosted · homelab</span>
+      <h1>Rumah yang <em>jalan sendiri</em>.</h1>
+      <p>Server pribadi di rumah. Proxmox sebagai fondasinya, Dokploy buat ngatur aplikasi, dan beberapa layanan yang jalan 24/7 — tanpa nebeng cloud orang.</p>
+      <div class="meta">
+        <span class="pill"><span class="dot green"></span>semua sistem <b>normal</b></span>
+        <span class="pill mono">uptime · <b>99.9%</b></span>
+        <span class="pill mono">host · <b>192.168.100.x</b></span>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <h2>Layanan</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🖥️</div>
+          <h3>Proxmox VE</h3>
+          <p>Hypervisor utama. Semua VM dan container di rumah numpang di sini.</p>
+          <div class="status">● online</div>
+        </div>
+        <div class="card">
+          <div class="icon">🚀</div>
+          <h3>Dokploy</h3>
+          <p>Platform deploy self-hosted. Dari sini juga website ini dikasih jalan.</p>
+          <div class="status">● online</div>
+        </div>
+        <div class="card">
+          <div class="icon">🔐</div>
+          <h3>Cloudflare Tunnel</h3>
+          <p>Akses dari luar tanpa buka port. DNS sama proxy dikelola lewat Cloudflare.</p>
+          <div class="status">● online</div>
+        </div>
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h3>WireGuard</h3>
+          <p>VPN pribadi buat nyambung ke rumah dari mana aja, aman dan cepat.</p>
+          <div class="status">● online</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>Tentang</h2>
+      <div class="card" style="max-width: 640px;">
+        <p style="color: var(--muted); font-size: 0.95rem;">
+          Homelab ini dibangun dari rasa iseng yang berubah jadi hobi: belajar
+          infra, ngoprek, dan ngelihat sesuatu yang kita pegang sendiri bisa
+          hidup. Semua yang di sini dirawat manual — kadang pusing, tapi
+          nggak digantiin sama yang instan.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 fakhrads.dev</span>
+    <span class="mono">deployed via dokploy · served with ❤️ from home</span>
+  </footer>
+</div>
+</body>
+</html>
