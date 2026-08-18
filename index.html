@@ -12,10 +12,13 @@
     --surface: #15171A;
     --surface-2: #1A1D21;
     --border: #24272B;
+    --border-soft: #1C1F23;
     --text: #EDEDEB;
     --muted: #8A9099;
+    --dim: #5A6068;
     --accent: #B4F45D;
     --accent-dim: #7CA83E;
+    --green: #4ADE80;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-inout: cubic-bezier(0.77, 0, 0.175, 1);
   }
@@ -29,14 +32,14 @@
     -webkit-font-smoothing: antialiased;
   }
   .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, monospace; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
 
   /* ---------- header ---------- */
   header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 26px 0;
+    padding: 24px 0;
     border-bottom: 1px solid var(--border);
   }
   .logo {
@@ -51,17 +54,17 @@
   }
   .logo svg { width: 22px; height: 22px; }
   .logo .dev { color: var(--muted); }
-  nav { display: flex; gap: 28px; }
+  nav { display: flex; gap: 26px; }
   nav a {
     color: var(--muted);
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     transition: color 200ms ease;
   }
   nav a:hover { color: var(--text); }
 
   /* ---------- hero ---------- */
-  .hero { padding: 104px 0 72px; }
+  .hero { padding: 96px 0 56px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
   .kicker {
     display: inline-flex;
     align-items: center;
@@ -74,65 +77,94 @@
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 6px 12px;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
   }
   .kicker .dot { width: 7px; height: 7px; border-radius: 2px; background: var(--accent); animation: blink 2.2s ease-in-out infinite; }
   @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
   .hero h1 {
     font-weight: 800;
-    font-size: clamp(2.4rem, 6.5vw, 4.2rem);
-    line-height: 1.08;
+    font-size: clamp(2.3rem, 5.5vw, 3.8rem);
+    line-height: 1.06;
     letter-spacing: -0.035em;
     color: var(--text);
-    max-width: 14ch;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
   .hero h1 span { color: var(--accent); }
-  .hero .sub { color: var(--muted); font-size: 1.04rem; max-width: 54ch; }
-  .hero .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 9px 14px;
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
-  .pill b { color: var(--text); font-weight: 600; }
-  .pill .ok { width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+  .hero .sub { color: var(--muted); font-size: 1rem; max-width: 48ch; }
 
-  /* ---------- sections ---------- */
-  .section { padding: 64px 0; }
-  .section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
-  .section-head h2 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-  .section-head .line { flex: 1; height: 1px; background: var(--border); }
-
-  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
-  .card {
-    grid-column: span 4;
+  /* terminal mock */
+  .term {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 26px;
+    overflow: hidden;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .term-bar .c { width: 11px; height: 11px; border-radius: 50%; }
+  .term-bar .c.r { background: #FF5F57; }
+  .term-bar .c.y { background: #FEBC2E; }
+  .term-bar .c.g { background: #28C840; }
+  .term-bar .t { margin-left: 8px; font-size: 0.72rem; color: var(--dim); }
+  .term-body { padding: 18px 20px; font-size: 0.8rem; line-height: 1.7; color: #C9CED6; overflow-x: auto; }
+  .term-body .p { color: var(--accent); }
+  .term-body .cmd { color: var(--text); }
+  .term-body .ok { color: var(--green); }
+  .term-body .dim { color: var(--dim); }
+  .cursor { display: inline-block; width: 7px; height: 14px; background: var(--accent); vertical-align: middle; animation: blink 1.1s step-end infinite; }
+
+  /* ---------- stats ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 0;
+  }
+  .stat { background: var(--surface); padding: 22px 26px; }
+  .stat .n { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text); line-height: 1.1; }
+  .stat .n em { font-style: normal; color: var(--accent); }
+  .stat .l { font-size: 0.76rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ---------- sections ---------- */
+  .section { padding: 72px 0; }
+  .section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 34px; }
+  .section-head .num { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.72rem; color: var(--accent-dim); }
+  .section-head h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+  .section-head .line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ---------- services ---------- */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
     transition: border-color 200ms ease, transform 200ms var(--ease-out), background 200ms ease;
   }
-  .card:nth-child(3n+1) { grid-column: span 5; }
-  .card:nth-child(3n+2) { grid-column: span 3; }
-  .card:nth-child(3n+3) { grid-column: span 4; }
   .card:hover { border-color: var(--accent-dim); background: var(--surface-2); transform: translateY(-1px); }
-  .card .ico { display: inline-flex; margin-bottom: 18px; color: var(--accent); }
-  .card .ico svg { width: 22px; height: 22px; stroke: currentColor; }
+  .card .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .card .ico { display: inline-flex; color: var(--accent); }
+  .card .ico svg { width: 21px; height: 21px; stroke: currentColor; }
+  .card .st { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--green); font-weight: 600; }
+  .card .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
   .card h3 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 6px; letter-spacing: -0.01em; }
-  .card p { color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
+  .card p { color: var(--muted); font-size: 0.84rem; line-height: 1.55; }
   .card .tag {
     display: inline-block;
-    margin-top: 18px;
+    margin-top: 16px;
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 0.68rem;
-    font-weight: 500;
+    font-size: 0.66rem;
     letter-spacing: 0.04em;
     color: var(--accent);
     border: 1px solid var(--border);
@@ -140,41 +172,85 @@
     padding: 3px 8px;
   }
 
+  /* ---------- architecture ---------- */
+  .arch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; align-items: stretch; }
+  .arch .node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .arch .node .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
+  .arch .node .val { font-size: 0.92rem; font-weight: 700; color: var(--text); }
+  .arch .node .sub { font-size: 0.74rem; color: var(--muted); }
+  .arch .node.hl { border-color: var(--accent-dim); }
+  .arch .node.hl .lbl { color: var(--accent); }
+  .arrow { display: flex; align-items: center; justify-content: center; color: var(--dim); }
+  .arrow svg { width: 22px; height: 22px; stroke: currentColor; }
+  .arch-note { margin-top: 14px; font-size: 0.78rem; color: var(--dim); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+  /* ---------- stack ---------- */
+  .stack { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.82rem;
+    color: var(--text);
+    transition: border-color 200ms ease, transform 200ms var(--ease-out);
+  }
+  .chip:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+  .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
   /* ---------- about ---------- */
-  .about { max-width: 640px; }
-  .about p { font-size: 1.02rem; color: var(--text); margin-bottom: 16px; }
+  .about { max-width: 680px; }
+  .about p { font-size: 1.02rem; color: var(--text); margin-bottom: 18px; }
   .about p.muted { color: var(--muted); font-size: 0.92rem; }
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+  .principle { border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: 0 8px 8px 0; padding: 16px 18px; background: var(--surface); }
+  .principle .t { font-size: 0.85rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .principle .d { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
 
   /* ---------- footer ---------- */
   footer {
     border-top: 1px solid var(--border);
-    padding: 36px 0 52px;
+    padding: 34px 0 48px;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
     color: var(--muted);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
+  footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--border); transition: color 200ms ease, border-color 200ms ease; }
+  footer a:hover { color: var(--text); border-color: var(--accent-dim); }
 
   /* ---------- scroll reveal ---------- */
-  .reveal {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 500ms var(--ease-inout), transform 500ms var(--ease-inout);
-    transition-delay: calc(var(--i, 0) * 70ms);
-  }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 550ms var(--ease-inout), transform 550ms var(--ease-inout); transition-delay: calc(var(--i, 0) * 70ms); }
   .reveal.in { opacity: 1; transform: none; }
 
-  @media (max-width: 800px) {
-    .card, .card:nth-child(3n+1), .card:nth-child(3n+2), .card:nth-child(3n+3) { grid-column: span 12; }
-    .hero { padding: 72px 0 52px; }
-    .section { padding: 44px 0; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding: 64px 0 40px; }
+    .arch { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .arrow { transform: rotate(90deg); }
+    .principles { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+    .section { padding: 48px 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .kicker .dot { animation: none; }
+    .kicker .dot, .cursor { animation: none; }
   }
 </style>
 </head>
@@ -187,57 +263,78 @@
     </a>
     <nav>
       <a href="#layanan">layanan</a>
+      <a href="#arsitektur">arsitektur</a>
       <a href="#tentang">tentang</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <span class="kicker"><span class="dot"></span>self-hosted · debian 13</span>
-      <h1>Server sendiri, <span>di rumah sendiri.</span></h1>
-      <p class="sub">Server pribadi yang dirawat manual: Debian 13 native, Docker di atasnya, dan Dokploy buat ngedeploy aplikasi. Beberapa layanan kecil jalan 24/7 — tanpa nebeng cloud orang.</p>
-      <div class="meta">
-        <span class="pill"><span class="ok"></span>semua layanan <b>normal</b></span>
-        <span class="pill mono">os · <b>Debian 13</b></span>
-        <span class="pill mono">runtime · <b>docker</b></span>
+      <div class="reveal">
+        <span class="kicker"><span class="dot"></span>self-hosted · debian 13</span>
+        <h1>Server sendiri, <span>di rumah sendiri.</span></h1>
+        <p class="sub">Server pribadi yang dirawat manual: Debian 13 native, Docker di atasnya, dan Dokploy buat ngedeploy aplikasi. Beberapa layanan kecil jalan 24/7 — tanpa nebeng cloud orang.</p>
+      </div>
+      <div class="term reveal" style="--i:1" aria-hidden="true">
+        <div class="term-bar">
+          <span class="c r"></span><span class="c y"></span><span class="c g"></span>
+          <span class="t mono">fakhri@zerodays: ~</span>
+        </div>
+        <div class="term-body mono">
+          <div><span class="p">$</span> <span class="cmd">docker ps --format "table {{.Names}}"</span></div>
+          <div><span class="dim">NAME</span>          <span class="dim">STATUS</span></div>
+          <div>dokploy        <span class="ok">up (healthy)</span></div>
+          <div>wireguard      <span class="ok">up</span></div>
+          <div>ollama         <span class="ok">up</span></div>
+          <div>n8n            <span class="ok">up</span></div>
+          <div>homelab-site   <span class="ok">up</span></div>
+          <div><span class="p">$</span> <span class="cursor"></span></div>
+        </div>
       </div>
     </section>
 
+    <section class="stats reveal" style="--i:2">
+      <div class="stat"><div class="n">6<em>+</em></div><div class="l">layanan aktif</div></div>
+      <div class="stat"><div class="n">24<em>/7</em></div><div class="l">jalan terus</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">server, di rumah</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">nebeng cloud orang</div></div>
+    </section>
+
     <section class="section" id="layanan">
-      <div class="section-head reveal"><h2>Layanan</h2><span class="line"></span></div>
+      <div class="section-head reveal"><span class="num">01</span><h2>Layanan</h2><span class="line"></span></div>
       <div class="grid">
         <div class="card reveal" style="--i:0">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7l8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7l8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="st">online</span></div>
           <h3>Dokploy</h3>
           <p>Platform deploy self-hosted. Semua aplikasi di sini, termasuk website ini, dibangun dan dijalankan dari sini.</p>
           <span class="tag">deploy</span>
         </div>
         <div class="card reveal" style="--i:1">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="st">online</span></div>
           <h3>WireGuard</h3>
           <p>VPN pribadi buat nyambung ke rumah dari mana aja — cuma perangkat sendiri yang bisa lewat.</p>
           <span class="tag">network</span>
         </div>
         <div class="card reveal" style="--i:2">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-.4-8.98 6 6 0 0 0-11.5 1.4A3.5 3.5 0 0 0 6.5 19h11z"/></svg></span>
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-.4-8.98 6 6 0 0 0-11.5 1.4A3.5 3.5 0 0 0 6.5 19h11z"/></svg></span><span class="st">online</span></div>
           <h3>Cloudflare</h3>
           <p>DNS dan proxy di depan semua subdomain. Satu pintu yang sama buat layanan yang ke-expose.</p>
           <span class="tag">edge</span>
         </div>
         <div class="card reveal" style="--i:3">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span>
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span><span class="st">online</span></div>
           <h3>Ollama</h3>
           <p>Model LLM lokal buat hal-hal kecil: ngringkes teks, bantu mikir, tanpa ngirim data ke luar.</p>
           <span class="tag">ai · lokal</span>
         </div>
         <div class="card reveal" style="--i:4">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span><span class="st">online</span></div>
           <h3>n8n</h3>
           <p>Automasi ringan antar layanan — notifikasi, sinkronisasi kecil, hal-hal yang nggak perlu dikerjain manual.</p>
           <span class="tag">automasi</span>
         </div>
         <div class="card reveal" style="--i:5">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span class="st">online</span></div>
           <h3>Terminal &amp; tools</h3>
           <p>Kumpulan alat kecil yang dipasang sesuai kebutuhan — nyatanya nggak semuanya harus punya dashboard.</p>
           <span class="tag">utils</span>
@@ -245,23 +342,72 @@
       </div>
     </section>
 
+    <section class="section" id="arsitektur">
+      <div class="section-head reveal"><span class="num">02</span><h2>Arsitektur</h2><span class="line"></span></div>
+      <div class="arch reveal">
+        <div class="node">
+          <div class="lbl">masuk</div>
+          <div class="val">internet</div>
+          <div class="sub">request dari luar</div>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+        <div class="node hl">
+          <div class="lbl">edge</div>
+          <div class="val">cloudflare</div>
+          <div class="sub">DNS + proxy</div>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+        <div class="node hl">
+          <div class="lbl">orchestrasi</div>
+          <div class="val">dokploy</div>
+          <div class="sub">build + route</div>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></div>
+        <div class="node">
+          <div class="lbl">runtime</div>
+          <div class="val">container</div>
+          <div class="sub">debian 13 · docker</div>
+        </div>
+      </div>
+      <p class="arch-note reveal">flow: cloudflare → dokploy → container. satu server, satu pintu masuk, sisanya jalan di belakang.</p>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="section-head reveal"><span class="num">03</span><h2>Stack</h2><span class="line"></span></div>
+      <div class="stack reveal">
+        <span class="chip"><span class="dot"></span>Debian 13</span>
+        <span class="chip"><span class="dot"></span>Docker</span>
+        <span class="chip"><span class="dot"></span>Dokploy</span>
+        <span class="chip"><span class="dot"></span>nginx</span>
+        <span class="chip"><span class="dot"></span>PostgreSQL</span>
+        <span class="chip"><span class="dot"></span>WireGuard</span>
+        <span class="chip"><span class="dot"></span>Cloudflare</span>
+        <span class="chip"><span class="dot"></span>Ollama</span>
+        <span class="chip"><span class="dot"></span>n8n</span>
+      </div>
+    </section>
+
     <section class="section" id="tentang">
-      <div class="section-head reveal"><h2>Tentang</h2><span class="line"></span></div>
+      <div class="section-head reveal"><span class="num">04</span><h2>Tentang</h2><span class="line"></span></div>
       <div class="about reveal">
         <p>Homelab ini berawal dari iseng yang berubah jadi hobi: belajar infra, ngoprek, dan lihat sesuatu yang dipegang sendiri bisa hidup. Debian 13 dipasang native, aplikasi dibungkus container, dan semua dirawat manual.</p>
         <p class="muted">Kadang pusing pas ada yang rusak tengah malam. Tapi nggak digantiin sama yang instan — bagian serunya justru di situ.</p>
+      </div>
+      <div class="principles">
+        <div class="principle reveal" style="--i:0"><div class="t">Data sendiri</div><div class="d">Ngobrol, file, dan catatan nggak numpang di layanan orang.</div></div>
+        <div class="principle reveal" style="--i:1"><div class="t">Belajar dengan pegang</div><div class="d">Error itu guru paling jujur. Tiap rusak = pelajaran baru.</div></div>
+        <div class="principle reveal" style="--i:2"><div class="t">Perlahan tapi jalan</div><div class="d">Satu layanan dulu, jalan, stabil. Nambah lagi kalau emang butuh.</div></div>
       </div>
     </section>
   </main>
 
   <footer>
     <span>© 2026 fakhrads.dev</span>
-    <span class="mono">self-hosted · dirawat manual · dari rumah</span>
+    <span class="mono">self-hosted · dirawat manual · <a href="https://github.com/fakhrads" target="_blank" rel="noopener">github</a></span>
   </footer>
 </div>
 
 <script>
-  // Scroll reveal — IntersectionObserver, animasi cuma transform & opacity.
   var els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
